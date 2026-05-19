@@ -3,6 +3,7 @@ import {
   GAP,
   HUD_HEIGHT,
   MAX_BOARD_SIZE,
+  SHUFFLE_AREA_HEIGHT,
 } from "../config/theme";
 import { roundPx } from "../utils/pixel";
 import { GRID_SIZE } from "../puzzle";
@@ -18,7 +19,10 @@ export function computeBoardLayout(
   screenWidth: number,
   screenHeight: number,
 ): BoardLayout {
-  const usableHeight = Math.max(0, screenHeight - HUD_HEIGHT);
+  const usableHeight = Math.max(
+    0,
+    screenHeight - HUD_HEIGHT - SHUFFLE_AREA_HEIGHT,
+  );
   const maxBoard = Math.min(
     screenWidth * 0.95,
     usableHeight * 0.95,

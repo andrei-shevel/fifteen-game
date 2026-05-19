@@ -44,7 +44,7 @@ export class FifteenGame {
   private readonly app: Application;
   private readonly root: Container;
   private readonly boardFrame: Graphics;
-  private readonly hud = createHud();
+  private readonly hud = createHud(() => this.newGame());
   private readonly solvedUi = createSolvedOverlay(() =>
     this.closeSolvedOverlay(),
   );
@@ -55,10 +55,7 @@ export class FifteenGame {
   private won = false;
   private layout: BoardLayout;
 
-  constructor(
-    private readonly canvasParent: HTMLElement,
-    private readonly shuffleButton: HTMLButtonElement,
-  ) {
+  constructor(private readonly canvasParent: HTMLElement) {
     this.app = new Application();
     this.root = new Container();
     this.root.sortableChildren = true;
@@ -83,10 +80,9 @@ export class FifteenGame {
       this.hud.header,
       this.hud.stats,
       this.hud.hint,
+      this.hud.shuffle.container,
       this.solvedUi.overlay,
     );
-
-    this.shuffleButton.addEventListener("click", () => this.newGame());
     window.addEventListener("keydown", this.onKeyDown);
     this.app.renderer.on("resize", () => this.onResize());
     window.addEventListener("resize", () => this.onResize());
@@ -194,7 +190,7 @@ export class FifteenGame {
     this.drawBoardFrame();
 
     const centerX = roundPx(width / 2);
-    layoutHud(this.hud, centerX);
+    layoutHud(this.hud, centerX, height);
     this.solvedUi.layout(width, height, this.moveCount);
 
     for (const tile of this.tiles.values()) {

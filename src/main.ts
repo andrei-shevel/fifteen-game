@@ -1,13 +1,12 @@
 import { FifteenGame } from "./game/FifteenGame";
 
 (async () => {
-  const canvasParent = document.getElementById("pixi-container");
-  const shuffleButton = document.getElementById("shuffle-btn");
+  const canvasParent = document.getElementById("app");
 
-  if (!canvasParent || !(shuffleButton instanceof HTMLButtonElement)) {
-    throw new Error("Missing #pixi-container or #shuffle-btn");
+  if (!canvasParent) {
+    throw new Error("Missing #app");
   }
 
-  const game = new FifteenGame(canvasParent, shuffleButton);
+  const game = new FifteenGame(canvasParent);
   await game.init();
 })();

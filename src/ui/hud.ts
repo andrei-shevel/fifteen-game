@@ -1,14 +1,16 @@
 import { Text, TextStyle } from "pixi.js";
-import { ACCENT, FONT_FAMILY } from "../config/theme";
-import { dpr } from "../utils/pixel";
+import { ACCENT, FONT_FAMILY, SHUFFLE_BOTTOM_PADDING } from "../config/theme";
+import { dpr, roundPx } from "../utils/pixel";
+import { createPixiButton, type PixiButton } from "./pixiButton";
 
 export type Hud = {
   header: Text;
   stats: Text;
   hint: Text;
+  shuffle: PixiButton;
 };
 
-export function createHud(): Hud {
+export function createHud(onShuffle: () => void): Hud {
   const textBase = {
     resolution: dpr(),
     roundPixels: true as const,
@@ -51,13 +53,26 @@ export function createHud(): Hud {
   hint.anchor.set(0.5, 0);
   hint.zIndex = 50;
 
-  return { header, stats, hint };
+  const shuffle = createPixiButton("Shuffle", 160, 48, onShuffle);
+  shuffle.container.zIndex = 50;
+
+  return { header, stats, hint, shuffle };
 }
 
-export function layoutHud(hud: Hud, centerX: number): void {
+export function layoutHud(
+  hud: Hud,
+  centerX: number,
+  screenHeight: number,
+): void {
   hud.header.position.set(centerX, 16);
   hud.stats.position.set(centerX, 52);
   hud.hint.position.set(centerX, 76);
+
+  const shuffleY = screenHeight - hud.shuffle.height - SHUFFLE_BOTTOM_PADDING;
+  hud.shuffle.container.position.set(
+    roundPx(centerX - hud.shuffle.width / 2),
+    roundPx(shuffleY),
+  );
 }
 
 export function setMoveCount(hud: Hud, count: number): void {
