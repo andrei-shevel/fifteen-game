@@ -1,7 +1,7 @@
-import { Text, TextStyle } from "pixi.js";
-import { ACCENT, FONT_FAMILY, SHUFFLE_BOTTOM_PADDING } from "../config/theme";
-import { dpr, roundPx } from "../utils/pixel";
-import { createPixiButton, type PixiButton } from "./pixiButton";
+import { Text, TextStyle } from 'pixi.js';
+import { ACCENT, FONT_FAMILY, SHUFFLE_BOTTOM_PADDING } from '../config/theme';
+import { dpr, roundPx } from '../utils/pixel';
+import { createPixiButton, type PixiButton } from './pixiButton';
 
 export type Hud = {
   header: Text;
@@ -17,12 +17,12 @@ export function createHud(onShuffle: () => void): Hud {
   };
 
   const header = new Text({
-    text: "15 Puzzle",
+    text: '15 Puzzle',
     ...textBase,
     style: new TextStyle({
       fontFamily: FONT_FAMILY,
       fontSize: 28,
-      fontWeight: "700",
+      fontWeight: '700',
       fill: ACCENT,
     }),
   });
@@ -30,7 +30,7 @@ export function createHud(onShuffle: () => void): Hud {
   header.zIndex = 50;
 
   const stats = new Text({
-    text: "Moves: 0",
+    text: 'Moves: 0',
     ...textBase,
     style: new TextStyle({
       fontFamily: FONT_FAMILY,
@@ -42,7 +42,7 @@ export function createHud(onShuffle: () => void): Hud {
   stats.zIndex = 50;
 
   const hint = new Text({
-    text: "Tap a tile or use arrow keys",
+    text: 'Tap a tile or use arrow keys',
     ...textBase,
     style: new TextStyle({
       fontFamily: FONT_FAMILY,
@@ -53,26 +53,19 @@ export function createHud(onShuffle: () => void): Hud {
   hint.anchor.set(0.5, 0);
   hint.zIndex = 50;
 
-  const shuffle = createPixiButton("Shuffle", 160, 48, onShuffle);
+  const shuffle = createPixiButton('Shuffle', 160, 48, onShuffle);
   shuffle.container.zIndex = 50;
 
   return { header, stats, hint, shuffle };
 }
 
-export function layoutHud(
-  hud: Hud,
-  centerX: number,
-  screenHeight: number,
-): void {
+export function layoutHud(hud: Hud, centerX: number, screenHeight: number): void {
   hud.header.position.set(centerX, 16);
   hud.stats.position.set(centerX, 52);
   hud.hint.position.set(centerX, 76);
 
   const shuffleY = screenHeight - hud.shuffle.height - SHUFFLE_BOTTOM_PADDING;
-  hud.shuffle.container.position.set(
-    roundPx(centerX - hud.shuffle.width / 2),
-    roundPx(shuffleY),
-  );
+  hud.shuffle.container.position.set(roundPx(centerX - hud.shuffle.width / 2), roundPx(shuffleY));
 }
 
 export function setMoveCount(hud: Hud, count: number): void {

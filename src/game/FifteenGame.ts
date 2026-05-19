@@ -1,10 +1,6 @@
-import { Application, Container, Graphics } from "pixi.js";
-import { APP_BACKGROUND, BOARD_BG } from "../config/theme";
-import {
-  computeBoardLayout,
-  tilePosition,
-  type BoardLayout,
-} from "../layout/boardLayout";
+import { Application, Container, Graphics } from 'pixi.js';
+import { APP_BACKGROUND, BOARD_BG } from '../config/theme';
+import { computeBoardLayout, tilePosition, type BoardLayout } from '../layout/boardLayout';
 import {
   Board,
   EMPTY,
@@ -14,27 +10,22 @@ import {
   moveTile,
   shuffleBoard,
   type Direction,
-} from "../puzzle";
-import { createHud, layoutHud, setMoveCount } from "../ui/hud";
-import { createSolvedOverlay } from "../ui/solvedOverlay";
-import {
-  createTile,
-  drawTile,
-  layoutTileLabel,
-  type TileView,
-} from "../ui/tileView";
-import { dpr, roundPx } from "../utils/pixel";
+} from '../puzzle';
+import { createHud, layoutHud, setMoveCount } from '../ui/hud';
+import { createSolvedOverlay } from '../ui/solvedOverlay';
+import { createTile, drawTile, layoutTileLabel, type TileView } from '../ui/tileView';
+import { dpr, roundPx } from '../utils/pixel';
 
 function arrowToDirection(key: string): Direction | null {
   switch (key) {
-    case "ArrowUp":
-      return "up";
-    case "ArrowDown":
-      return "down";
-    case "ArrowLeft":
-      return "left";
-    case "ArrowRight":
-      return "right";
+    case 'ArrowUp':
+      return 'up';
+    case 'ArrowDown':
+      return 'down';
+    case 'ArrowLeft':
+      return 'left';
+    case 'ArrowRight':
+      return 'right';
     default:
       return null;
   }
@@ -45,9 +36,7 @@ export class FifteenGame {
   private readonly root: Container;
   private readonly boardFrame: Graphics;
   private readonly hud = createHud(() => this.newGame());
-  private readonly solvedUi = createSolvedOverlay(() =>
-    this.closeSolvedOverlay(),
-  );
+  private readonly solvedUi = createSolvedOverlay(() => this.closeSolvedOverlay());
   private readonly tiles = new Map<number, TileView>();
 
   private board: Board = shuffleBoard();
@@ -81,24 +70,24 @@ export class FifteenGame {
       this.hud.stats,
       this.hud.hint,
       this.hud.shuffle.container,
-      this.solvedUi.overlay,
+      this.solvedUi.overlay
     );
-    window.addEventListener("keydown", this.onKeyDown);
-    this.app.renderer.on("resize", () => this.onResize());
-    window.addEventListener("resize", () => this.onResize());
+    window.addEventListener('keydown', this.onKeyDown);
+    this.app.renderer.on('resize', () => this.onResize());
+    window.addEventListener('resize', () => this.onResize());
 
     this.onResize();
     this.update();
   }
 
   private onKeyDown = (e: KeyboardEvent): void => {
-    if (e.key === "Escape" && this.solvedUi.isVisible()) {
+    if (e.key === 'Escape' && this.solvedUi.isVisible()) {
       e.preventDefault();
       this.closeSolvedOverlay();
       return;
     }
 
-    if (e.key === "r" || e.key === "R") {
+    if (e.key === 'r' || e.key === 'R') {
       this.newGame();
       return;
     }
@@ -154,19 +143,19 @@ export class FifteenGame {
       }
 
       tile.container.position.set(pos.x, pos.y);
-      tile.container.eventMode = "static";
+      tile.container.eventMode = 'static';
       drawTile(tile, this.layout.tileSize, false);
     }
   }
 
   private bindTileEvents(tile: TileView, value: number): void {
-    tile.container.on("pointerover", () => {
+    tile.container.on('pointerover', () => {
       drawTile(tile, this.layout.tileSize, true);
     });
-    tile.container.on("pointerout", () => {
+    tile.container.on('pointerout', () => {
       drawTile(tile, this.layout.tileSize, false);
     });
-    tile.container.on("pointertap", () => {
+    tile.container.on('pointertap', () => {
       const tileIndex = this.board.indexOf(value);
       this.applyBoardMove(moveTile(this.board, tileIndex));
     });
@@ -179,7 +168,7 @@ export class FifteenGame {
       this.layout.originY,
       this.layout.boardSize,
       this.layout.boardSize,
-      16,
+      16
     );
     this.boardFrame.fill(BOARD_BG);
   }
@@ -206,11 +195,7 @@ export class FifteenGame {
 
     if (!this.won && isSolved(this.board)) {
       this.won = true;
-      this.solvedUi.layout(
-        this.app.screen.width,
-        this.app.screen.height,
-        this.moveCount,
-      );
+      this.solvedUi.layout(this.app.screen.width, this.app.screen.height, this.moveCount);
       this.solvedUi.show();
     }
   }

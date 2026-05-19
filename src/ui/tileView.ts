@@ -1,11 +1,6 @@
-import { Container, Graphics, Text, TextStyle } from "pixi.js";
-import {
-  FONT_FAMILY,
-  TILE_FILL,
-  TILE_FILL_HOVER,
-  TILE_RADIUS,
-} from "../config/theme";
-import { dpr, roundPx, tileFontSize } from "../utils/pixel";
+import { Container, Graphics, Text, TextStyle } from 'pixi.js';
+import { FONT_FAMILY, TILE_FILL, TILE_FILL_HOVER, TILE_RADIUS } from '../config/theme';
+import { dpr, roundPx, tileFontSize } from '../utils/pixel';
 
 export type TileView = {
   container: Container;
@@ -16,8 +11,8 @@ export type TileView = {
 
 export function createTile(value: number, tileSize: number): TileView {
   const container = new Container();
-  container.eventMode = "static";
-  container.cursor = "pointer";
+  container.eventMode = 'static';
+  container.cursor = 'pointer';
 
   const bg = new Graphics();
   const label = new Text({
@@ -27,7 +22,7 @@ export function createTile(value: number, tileSize: number): TileView {
     style: new TextStyle({
       fontFamily: FONT_FAMILY,
       fontSize: tileFontSize(tileSize),
-      fontWeight: "700",
+      fontWeight: '700',
       fill: 0xffffff,
     }),
   });
@@ -38,11 +33,7 @@ export function createTile(value: number, tileSize: number): TileView {
   return { container, bg, label, value };
 }
 
-export function drawTile(
-  tile: TileView,
-  tileSize: number,
-  hovered: boolean,
-): void {
+export function drawTile(tile: TileView, tileSize: number, hovered: boolean): void {
   tile.bg.clear();
   tile.bg.roundRect(0, 0, tileSize, tileSize, TILE_RADIUS);
   tile.bg.fill(hovered ? TILE_FILL_HOVER : TILE_FILL);

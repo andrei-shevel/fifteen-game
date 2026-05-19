@@ -4,9 +4,7 @@ export const EMPTY = 0;
 export type Board = number[];
 
 export function createSolvedBoard(): Board {
-  return Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, i) =>
-    i === GRID_SIZE * GRID_SIZE - 1 ? EMPTY : i + 1,
-  );
+  return Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, i) => (i === GRID_SIZE * GRID_SIZE - 1 ? EMPTY : i + 1));
 }
 
 export function indexToRowCol(index: number): [row: number, col: number] {
@@ -39,29 +37,24 @@ export function moveTile(board: Board, tileIndex: number): Board | null {
   return next;
 }
 
-export type Direction = "up" | "down" | "left" | "right";
+export type Direction = 'up' | 'down' | 'left' | 'right';
 
-export function moveInDirection(
-  board: Board,
-  direction: Direction,
-): Board | null {
+export function moveInDirection(board: Board, direction: Direction): Board | null {
   const emptyIndex = findEmpty(board);
   const [emptyRow, emptyCol] = indexToRowCol(emptyIndex);
 
   let tileIndex: number | undefined;
   switch (direction) {
-    case "left":
-      if (emptyCol < GRID_SIZE - 1)
-        tileIndex = rowColToIndex(emptyRow, emptyCol + 1);
+    case 'left':
+      if (emptyCol < GRID_SIZE - 1) tileIndex = rowColToIndex(emptyRow, emptyCol + 1);
       break;
-    case "right":
+    case 'right':
       if (emptyCol > 0) tileIndex = rowColToIndex(emptyRow, emptyCol - 1);
       break;
-    case "up":
-      if (emptyRow < GRID_SIZE - 1)
-        tileIndex = rowColToIndex(emptyRow + 1, emptyCol);
+    case 'up':
+      if (emptyRow < GRID_SIZE - 1) tileIndex = rowColToIndex(emptyRow + 1, emptyCol);
       break;
-    case "down":
+    case 'down':
       if (emptyRow > 0) tileIndex = rowColToIndex(emptyRow - 1, emptyCol);
       break;
   }
@@ -85,11 +78,9 @@ export function shuffleBoard(moveCount = 250): Board {
     const [emptyRow, emptyCol] = indexToRowCol(emptyIndex);
     const neighbors: number[] = [];
     if (emptyRow > 0) neighbors.push(rowColToIndex(emptyRow - 1, emptyCol));
-    if (emptyRow < GRID_SIZE - 1)
-      neighbors.push(rowColToIndex(emptyRow + 1, emptyCol));
+    if (emptyRow < GRID_SIZE - 1) neighbors.push(rowColToIndex(emptyRow + 1, emptyCol));
     if (emptyCol > 0) neighbors.push(rowColToIndex(emptyRow, emptyCol - 1));
-    if (emptyCol < GRID_SIZE - 1)
-      neighbors.push(rowColToIndex(emptyRow, emptyCol + 1));
+    if (emptyCol < GRID_SIZE - 1) neighbors.push(rowColToIndex(emptyRow, emptyCol + 1));
     const pick = neighbors[Math.floor(Math.random() * neighbors.length)]!;
     board = moveTile(board, pick)!;
   }

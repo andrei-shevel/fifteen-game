@@ -17,5 +17,5 @@ export const ACCENT = 0x38bdf8;
 export const PANEL_BG = 0x1e293b;
 export const PANEL_BORDER = 0x38bdf8;
 
-export const APP_BACKGROUND = "#0f172a";
-export const FONT_FAMILY = "system-ui, -apple-system, sans-serif";
+export const APP_BACKGROUND = '#0f172a';
+export const FONT_FAMILY = 'system-ui, -apple-system, sans-serif';
