@@ -1,0 +1,76 @@
+body {
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #0f172a;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+#pixi-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    width: 100%;
+}
+
+#pixi-container canvas {
+    display: block;
+    /* Avoid CSS scaling — Pixi sets size via autoDensity + resizeTo */
+}
+
+#controls {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+#shuffle-btn {
+    min-width: 10rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+    color: #0f172a;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        filter 0.12s ease;
+}
+
+#shuffle-btn:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
+}
+
+#shuffle-btn:active {
+    transform: scale(0.97);
+}
+
+#shuffle-btn:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
+}
